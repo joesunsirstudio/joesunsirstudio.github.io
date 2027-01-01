@@ -1,0 +1,346 @@
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("/fonts/lxgw-headings.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --indigo: #4f6f5a;
+  --indigo-deep: #3d5847;
+  --cream: #f8f6f0;
+  --cream-card: #fffdf8;
+  --ink: #262422;
+  --muted: #6b6455;
+  --gold: #bf9a3f;
+  --gold-ink: #8a6d2f;
+  --line: #ddd3bd;
+  --font-head: "LXGW WenKai", "Noto Serif TC", "Songti TC", serif;
+  --font-body: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.8;
+}
+
+h1, h2, h3, .brand {
+  font-family: var(--font-head);
+  font-weight: 400;
+}
+
+a { color: var(--indigo); }
+a:hover { color: var(--gold-ink); }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--gold-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- 共用頁首頁尾 ---------- */
+.topbar {
+  background: var(--indigo);
+  padding: 14px 20px;
+  text-align: center;
+}
+.topbar .brand {
+  color: #fffdf6;
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-size: 18px;
+}
+.topbar .brand:hover { color: var(--gold); }
+
+.site-footer {
+  background: var(--indigo);
+  color: #d7e2d9;
+  text-align: center;
+  padding: 30px 20px 38px;
+}
+.footer-brand {
+  font-family: var(--font-head);
+  color: #fffdf6;
+  letter-spacing: 2px;
+  margin: 0 0 12px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+}
+.footer-links a {
+  color: #e8d5a8;
+  text-decoration: none;
+}
+.footer-links a:hover { text-decoration: underline; color: var(--gold); }
+.footer-note {
+  font-size: 12px;
+  color: #a9bfae;
+  max-width: 680px;
+  margin: 16px auto 0;
+  line-height: 1.7;
+}
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+.btn-primary { background: var(--gold); color: var(--indigo-deep); }
+.btn-primary:hover { color: var(--indigo-deep); filter: brightness(1.06); }
+.btn-outline {
+  background: transparent;
+  color: #fffdf6;
+  border: 2px solid rgba(217, 178, 106, .8);
+}
+.btn-outline:hover { color: var(--gold); }
+.btn-pdf { background: var(--indigo); color: #fffdf6; }
+.btn-pdf:hover { color: var(--gold); }
+.btn-small { min-height: 44px; padding: 8px 20px; }
+
+/* ---------- 首頁 Hero ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(217, 178, 106, .16), transparent 60%),
+    linear-gradient(var(--indigo), var(--indigo-deep));
+  color: #f3ead8;
+  text-align: center;
+  padding: 44px 20px 52px;
+}
+.hero-cover {
+  display: block;
+  width: min(260px, 62vw);
+  aspect-ratio: 17 / 23;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.hero h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  letter-spacing: 3px;
+  color: #fffdf6;
+  margin: 24px 0 6px;
+}
+.hero-ep {
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin: 0 0 8px;
+}
+.hero-tagline { color: #e6efe7; margin: 0; }
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.hero-actions .btn { width: min(420px, 100%); }
+.baicha {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.hero-rhythm {
+  color: #b9cdbd;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 16px 0 0;
+}
+
+@media (min-width: 900px) {
+  .hero-actions { flex-direction: row; justify-content: center; }
+  .hero-actions .btn { width: auto; }
+}
+
+/* ---------- 首頁下半版塊 ---------- */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 8px;
+}
+.section h2 {
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: var(--indigo);
+  margin: 0 0 12px;
+}
+.section p { max-width: 720px; margin: 0 0 12px; }
+
+.book-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 720px;
+}
+.book-thumb {
+  width: 84px;
+  aspect-ratio: 17 / 23;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: none;
+}
+.book-info h3 { margin: 0 0 4px; font-size: 20px; }
+.book-info p { margin: 0 0 6px; }
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 720px;
+}
+.service-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.service-list a { font-weight: 600; text-decoration: none; }
+.service-list a:hover { text-decoration: underline; }
+
+/* ---------- 每集頁 ---------- */
+.episode {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+.ep-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "cover"
+    "title"
+    "player"
+    "actions"
+    "intro"
+    "meta";
+}
+.ep-cover { grid-area: cover; text-align: center; }
+.ep-cover img {
+  width: min(340px, 78vw);
+  aspect-ratio: 17 / 23;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(79, 111, 90, .18);
+}
+.ep-titleblock { grid-area: title; text-align: center; }
+.ep-titleblock h1 {
+  font-size: clamp(28px, 6vw, 40px);
+  letter-spacing: 2px;
+  margin: 4px 0 8px;
+}
+.ep-label {
+  color: var(--gold-ink);
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 0;
+}
+.ep-sutra {
+  font-family: var(--font-head);
+  font-size: 20px;
+  color: #4a4436;
+  margin: 0;
+}
+.ep-player { grid-area: player; }
+.ep-player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 12px 28px rgba(79, 111, 90, .18);
+}
+.ep-actions { grid-area: actions; text-align: center; }
+.ep-actions .btn-pdf { width: min(420px, 100%); }
+.ep-actions p { margin: 12px 0 0; }
+.ep-intro { grid-area: intro; }
+.ep-intro h2 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--indigo);
+  margin: 0 0 10px;
+}
+.ep-intro p { margin: 0 0 12px; line-height: 1.9; }
+.ep-meta { grid-area: meta; }
+.ep-meta ul {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.ep-meta li { padding: 4px 0; }
+
+@media (min-width: 900px) {
+  .ep-grid {
+    grid-template-columns: 2fr 1fr;
+    column-gap: 32px;
+    align-items: start;
+    grid-template-areas:
+      "title title"
+      "player cover"
+      "player actions"
+      "intro meta";
+  }
+  .ep-titleblock { text-align: left; }
+  .ep-cover { text-align: left; }
+  .ep-cover img { width: 100%; }
+  .ep-actions { text-align: left; }
+  .ep-actions .btn-pdf { width: 100%; }
+}
+
+/* ---------- PDF 目錄頁 ---------- */
+.pdf-index h1 {
+  font-size: clamp(28px, 6vw, 36px);
+  letter-spacing: 2px;
+  margin: 0 0 6px;
+}
+.section-note { color: var(--muted); margin: 0 0 20px; }
+.pdf-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  max-width: 720px;
+}
+.pdf-thumb {
+  width: 76px;
+  aspect-ratio: 17 / 23;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: none;
+}
+.pdf-info h2 { margin: 2px 0 4px; font-size: 22px; }
+.pdf-info p { margin: 0 0 6px; }
+.pdf-sutra { color: var(--muted); }
+
+/* ---------- 404 ---------- */
+.notfound { text-align: center; padding-bottom: 56px; }
+.notfound h1 { font-size: clamp(28px, 6vw, 38px); letter-spacing: 2px; }
